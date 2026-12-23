@@ -727,7 +727,12 @@ class LazyFrame:
         self._comparison_error("<=")
 
     def __contains__(self, key: str) -> bool:
-        return key in self.collect_schema()
+    
+            issue_warning(
+            "Checking if a column exists in a LazyFrame requires resolving its schema, which is a potentially expensive operation. Use `LazyFrame.collect_schema()` to perform the check without this warning.",
+            category=PerformanceWarning,
+        )
+              return key in self.collect_schema()
 
     def __copy__(self) -> LazyFrame:
         return self.clone()
